@@ -1,27 +1,32 @@
-import { useState } from "react";
 import { Button, FormControl, FormGroup } from "@mui/material";
 import Checkbox from "./Checkbox";
 import Slider from "./Slider";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../app/store";
+import { resetPriceFilter, setPriceOption, setPriceRange, type PriceOptionKey } from "../app/slice";
 
 const ContentFilter = () => {
-    const [priceRange, setPriceRange] = useState([100, 500]);
+    const priceRange = useSelector((state: RootState) => state.content.priceRange);
+    const priceOption = useSelector((state: RootState) => state.content.priceOption);
 
-    const [priceOption, setPriceOption] = useState({
-        paid: true,
-        free: false,
-        viewOnly: false,
-    });
+    const dispatch = useDispatch();
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setPriceOption({
-            ...priceOption,
-            [event.target.name]: event.target.checked,
-        });
+        dispatch(
+            setPriceOption({
+                name: event.target.name as PriceOptionKey,
+                checked: event.target.checked,
+            })
+        );
     };
 
     const handleSlider = (_: Event, newValue: number | number[]) => {
-        setPriceRange(newValue as number[]);
+        dispatch(setPriceRange(newValue as number[]));
     };
+
+    const handleReset = () => {
+        dispatch(resetPriceFilter());
+    }
 
     const { paid, free, viewOnly } = priceOption;
 
@@ -60,14 +65,13 @@ const ContentFilter = () => {
                 <Slider
                     range={priceRange}
                     onChange={handleSlider}
-                    leftText="$0"
-                    rightText="$999+"
                     min={0}
-                    max={1000}
+                    max={999}
                     disabled={!paid}
                 />
             </div>
             <Button
+                onClick={handleReset}
                 variant="text"
                 size="small"
                 sx={{

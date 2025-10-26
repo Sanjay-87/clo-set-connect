@@ -111,6 +111,8 @@
         .slider-text {
             color: #e7e7e8;
             user-select: none;
+            width: 45px;
+            text-align: center;
         }
     }
 
@@ -163,6 +165,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
+            cursor: pointer;
 
             img {
                 width: 100%;

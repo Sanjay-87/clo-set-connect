@@ -4,24 +4,27 @@ import {
     Select,
     type SelectChangeEvent,
 } from "@mui/material";
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setSortBy } from "../app/slice";
+import type { RootState } from "../app/store";
 
 const SortByDropdown = () => {
-    const [value, setValue] = useState("10");
+    const sortBy = useSelector((state: RootState) => state.content.sortBy);
+    const dispatch = useDispatch();
 
     const handleChange = (event: SelectChangeEvent) => {
-        setValue(event.target.value);
+        dispatch(setSortBy(event.target.value));
     };
 
     return (
         <div className="sortby-dropdown">
             <p>Sort by</p>
 
-            <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+            <FormControl variant="standard" sx={{ m: 1, minWidth: 130 }}>
                 <Select
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
-                    value={value}
+                    value={sortBy}
                     onChange={handleChange}
                     sx={{
                         color: "white",
@@ -42,9 +45,9 @@ const SortByDropdown = () => {
                         },
                     }}
                 >
-                    <MenuItem value={10}>Relevance</MenuItem>
-                    <MenuItem value={20}>Higher Price</MenuItem>
-                    <MenuItem value={30}>Lower Price</MenuItem>
+                    <MenuItem value={'relevance'}>Relevance</MenuItem>
+                    <MenuItem value={'higherPrice'}>Higher Price</MenuItem>
+                    <MenuItem value={'lowerPrice'}>Lower Price</MenuItem>
                 </Select>
             </FormControl>
         </div>

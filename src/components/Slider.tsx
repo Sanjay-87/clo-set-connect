@@ -6,24 +6,23 @@ interface SliderProps {
     min?: number;
     max?: number;
     step?: number;
-    leftText?: string;
-    rightText?: string;
     disabled?: boolean;
 }
 
 const Slider: React.FC<SliderProps> = ({
     range,
     onChange,
-    min,
-    max,
+    min = 0,
+    max = 100,
     step,
-    leftText,
-    rightText,
     disabled,
 }) => {
     return (
         <div className={`slider ${disabled ? "slider-disabled" : ""}`}>
-            {leftText && <p className="slider-text">{leftText}</p>}
+            <p className="slider-text">
+                $ {range[0]}
+                {range[0] >= max && "+"}
+            </p>{" "}
             <MuiSlider
                 value={range}
                 className="price-slider"
@@ -55,7 +54,10 @@ const Slider: React.FC<SliderProps> = ({
                     },
                 }}
             />
-            {rightText && <p className="slider-text">{rightText}</p>}
+            <p className="slider-text">
+                $ {range[1]}
+                {range[1] >= max && "+"}
+            </p>
         </div>
     );
 };
